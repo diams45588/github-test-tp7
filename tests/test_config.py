@@ -5,6 +5,12 @@ from app.database import get_database_config, connect_to_database
 
 def test_config_default_values():
     'Test que les valeurs par défaut sont utilisées quand les variables d environnement sont absentes'
+    # Réinitialiser pour tester les valeurs par défaut
+    import importlib
+    import app.config
+    importlib.reload(app.config)
+    
+    from app.config import Config
     assert Config.SECRET_KEY == 'default-secret-key'
     assert 'sqlite' in Config.DATABASE_URL
 
